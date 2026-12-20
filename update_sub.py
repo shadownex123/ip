@@ -1,5 +1,4 @@
 import base64
-import os
 import requests
 
 ips_url = "https://raw.githubusercontent.com/rqzbeh/rqzbeh-wp/refs/heads/main/clean-ips.json"
@@ -15,7 +14,6 @@ resp = requests.get(ips_url, timeout=30)
 resp.raise_for_status()
 data = resp.json()
 
-# پشتیبانی از لیست ساده یا لیست دیکشنری
 raw_ips = data if isinstance(data, list) else data.get("ips", [])
 
 configs = []
@@ -33,6 +31,5 @@ if not configs:
 full_text = "\n".join(configs)
 encoded_sub = base64.b64encode(full_text.encode("utf-8")).decode("ascii")
 
-os.makedirs("sub", exist_ok=True)
-with open("sub/config", "w", encoding="utf-8") as f:
+with open("sub", "w", encoding="utf-8") as f:
     f.write(encoded_sub)
